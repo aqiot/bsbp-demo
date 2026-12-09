@@ -1,0 +1,2 @@
+examples/spec.md
+memory/episodic/2026-03-restriction-in-log.md

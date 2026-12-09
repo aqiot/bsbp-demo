@@ -1,0 +1,58 @@
+{
+  "steps": [
+    {
+      "id": "spec-vhod",
+      "module": "Спека",
+      "place": "Вход",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "spec-shag",
+      "module": "Спека",
+      "place": "Шаг",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "spec-vyhod",
+      "module": "Спека",
+      "place": "Выход",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "dto-vhod",
+      "module": "Классы",
+      "place": "Вход",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "dto-shag",
+      "module": "Классы",
+      "place": "Шаг",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "dto-vyhod",
+      "module": "Классы",
+      "place": "Выход",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "check-vhod",
+      "module": "Чек-лист",
+      "place": "Вход",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "check-shag",
+      "module": "Чек-лист",
+      "place": "Шаг",
+      "focus": "CL-1001"
+    },
+    {
+      "id": "check-vyhod",
+      "module": "Чек-лист",
+      "place": "Выход",
+      "focus": "CL-1003"
+    }
+  ]
+}

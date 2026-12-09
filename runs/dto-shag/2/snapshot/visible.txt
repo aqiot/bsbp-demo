@@ -1,0 +1,3 @@
+out/spec.md
+memory/semantic/glossary.md
+skills/dto/SKILL.md

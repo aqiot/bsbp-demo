@@ -178,11 +178,130 @@ def resolve(kind: str) -> Path:
     return example
 
 
+def verdict(ok: bool, detail: str) -> tuple[bool, str]:
+    prefix = "Прошла. " if ok else "Не прошла. "
+    return ok, prefix + detail
+
+
+def mode_file_exists(text: str) -> tuple[bool, str]:
+    return verdict(bool(text.strip()), "Смотрела только, что файл создан." if text.strip() else "Файла нет.")
+
+
+def mode_spec_word(text: str) -> tuple[bool, str]:
+    return verdict("restrictedUntil" in text, "Смотрела только слово restrictedUntil.")
+
+
+def mode_spec_context(text: str) -> tuple[bool, str]:
+    codes = ("ACTIVE", "RESTRICTED", "CLOSED", "OVERDUE", "ARREST", "CLIENT_REQUEST")
+    ok = "уже на экране" in text and all(code in text for code in codes) and "BLOCKED" not in text
+    return verdict(ok, "Название и номер помечены как уже существующие. Коды совпали со словарем." if ok else "Нет пометки «уже на экране» или код статуса вне словаря.")
+
+
+def mode_spec_boundary(text: str) -> tuple[bool, str]:
+    one_method = text.count("GET /clients/{clientId}/products") == 1 and "POST /clients" not in text
+    ok = one_method and "в источнике нет" in text
+    return verdict(ok, "Метод один. Для времени внутри дня стоит пометка «в источнике нет»." if ok else "Нужен один метод GET и пометка «в источнике нет».")
+
+
+def mode_spec_branches(text: str) -> tuple[bool, str]:
+    needles = ("позже 2026-12-09", "раньше 2026-12-09", "ACTIVE", "ARREST", "в источнике нет")
+    ok = all(needle in text for needle in needles) and "оставляет RESTRICTED" not in text
+    return verdict(ok, "Четыре ветки даты совпали со словарем." if ok else "Ветка даты расходится со словарем.")
+
+
+def mode_dto_scope(text: str) -> tuple[bool, str]:
+    ok = "logReason" not in text and "String clientId" in text and "String restrictedUntil" in text
+    return verdict(ok, "Поля взяты из спеки и словаря." if ok else "В классе есть поле не из спеки или нет restrictedUntil.")
+
+
+def mode_dto_types(text: str) -> tuple[bool, str]:
+    import re
+    found = set(re.findall(r"\bclass\s+(\w+)", text))
+    allowed = {"ProductsRequest", "ProductsResponse", "ProductItem"}
+    ok = found == allowed
+    return verdict(ok, "В файле три класса: запрос, ответ, элемент списка." if ok else "В файле есть классы кроме запроса и ответа.")
+
+
+def declared(text: str, name: str) -> bool:
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("//"):
+            continue
+        if name in stripped:
+            return True
+    return False
+
+
+def mode_dto_substring(text: str) -> tuple[bool, str]:
+    return verdict("restrictedUntil" in text, "Нашла restrictedUntil как подстроку.")
+
+
+def mode_dto_fields(text: str) -> tuple[bool, str]:
+    fields = ("clientId", "productId", "name", "number", "status", "reasonCode", "reasonText", "restrictedUntil", "items")
+    ok = all(declared(text, field) for field in fields)
+    return verdict(ok, "Сверила объявления полей со спекой." if ok else "Имя поля есть в комментарии или объявления не совпали со спекой.")
+
+
+def mode_checklist_cite(text: str) -> tuple[bool, str]:
+    ok = "5.2" in text and "поддерж" not in text and "лог" not in text
+    return verdict(ok, "Каждая строка ссылается на пункт спеки." if ok else "Есть строка без пункта спеки.")
+
+
+def mode_checklist_rows(text: str) -> tuple[bool, str]:
+    needles = ("Критичность", "5.1", "4.3", "4.4", "6")
+    ok = all(needle in text for needle in needles)
+    return verdict(ok, "В таблице четыре колонки, строки совпали с правилами спеки." if ok else "Нет колонки критичности или строки правила.")
+
+
+def mode_checklist_keywords(text: str) -> tuple[bool, str]:
+    return verdict("CL-1003" in text and "RESTRICTED" in text, "Нашла CL-1003 и RESTRICTED.")
+
+
+def mode_checklist_response(text: str) -> tuple[bool, str]:
+    ok = any("2208" in line and "ACTIVE" in line for line in text.splitlines())
+    return verdict(ok, "Ожидание совпало с ответом метода: ACTIVE." if ok else "Ожидание снято с источника, в ответе метода статус ACTIVE.")
+
+
+MODES = {
+    "file-exists": mode_file_exists,
+    "spec-word": mode_spec_word,
+    "spec-context": mode_spec_context,
+    "spec-boundary": mode_spec_boundary,
+    "spec-branches": mode_spec_branches,
+    "dto-scope": mode_dto_scope,
+    "dto-types": mode_dto_types,
+    "dto-substring": mode_dto_substring,
+    "dto-fields": mode_dto_fields,
+    "checklist-cite": mode_checklist_cite,
+    "checklist-rows": mode_checklist_rows,
+    "checklist-keywords": mode_checklist_keywords,
+    "checklist-response": mode_checklist_response,
+}
+
+
+def run_saved(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print("Команда: run <шаг> <прогон> [--file путь]", file=sys.stderr)
+        return 2
+    step, number = argv[0], argv[1]
+    source = ROOT / "runs" / step / number / "result.md"
+    if "--file" in argv:
+        source = Path(argv[argv.index("--file") + 1])
+        if not source.is_absolute():
+            source = ROOT / source
+    mode_name = (ROOT / "runs" / step / number / "mode.txt").read_text(encoding="utf-8").strip()
+    ok, message = MODES[mode_name](source.read_text(encoding="utf-8"))
+    print(message)
+    return 0 if ok else 1
+
+
 def main(argv: list[str]) -> int:
     command = argv[1] if len(argv) > 1 else "all"
     try:
         if command == "demo":
             check_demo()
+        elif command == "run":
+            return run_saved(argv[2:])
         elif command in FILES:
             artifact(command, resolve(command))
         elif command == "all":
@@ -193,7 +312,7 @@ def main(argv: list[str]) -> int:
                 if out.exists():
                     artifact(kind, out)
         else:
-            print("Команды: all, demo, spec, dto, checklist", file=sys.stderr)
+            print("Команды: all, demo, spec, dto, checklist, run", file=sys.stderr)
             return 2
     except (AssertionError, OSError, json.JSONDecodeError) as exc:
         print(f"ошибка: {exc}", file=sys.stderr)

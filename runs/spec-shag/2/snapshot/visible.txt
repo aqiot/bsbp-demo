@@ -1,0 +1,5 @@
+task.md
+sources/
+memory/
+demo-data/clients.json
+skills/spec/SKILL.md

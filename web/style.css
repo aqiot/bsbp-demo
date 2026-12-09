@@ -21,9 +21,10 @@ body {
 }
 
 .top, .layout {
-  width: min(1080px, calc(100% - 32px));
   margin: 0 auto;
 }
+
+.top { width: min(1440px, calc(100% - 32px)); }
 
 .top {
   display: flex;
@@ -53,9 +54,10 @@ h2 { font-size: 22px; }
 
 .layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 240px minmax(300px, 420px) minmax(460px, 1fr);
   gap: 20px;
   padding-bottom: 40px;
+  width: min(1440px, calc(100% - 32px));
 }
 
 aside, .panel, .product {
@@ -160,6 +162,76 @@ pre {
 }
 
 .panel h3 { margin-top: 18px; }
+
+.runs {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.switcher button { padding: 8px 12px; cursor: pointer; }
+
+.switcher button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.prompt-box { margin-top: 14px; }
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace;
+  resize: vertical;
+}
+
+.delta-title { margin: 16px 0 8px; font-size: 16px; }
+
+.delta { display: grid; gap: 6px; margin-bottom: 14px; }
+
+.delta p { margin: 0; padding: 8px 10px; border-radius: 8px; background: #f3f5f8; }
+
+.delta p.on { background: #fff3bf; }
+
+.blocks { display: grid; gap: 12px; }
+
+.blocks h3 { font-size: 16px; margin-bottom: 8px; }
+
+.doc {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.doc p { margin: 0; }
+
+.doc p.fix {
+  background: #fff3bf;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.chip.check { display: inline-block; margin: 0 0 8px; }
+
+.chip.check.ok { background: var(--active); }
+.chip.check.bad { background: #fde8e4; }
+
+.expect {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: #fff3bf;
+  border-radius: 12px;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 240px 1fr; }
+  .runs { grid-column: 1 / -1; }
+}
 
 @media (max-width: 800px) {
   .top, .layout { display: block; }

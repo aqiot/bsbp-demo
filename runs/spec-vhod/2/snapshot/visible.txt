@@ -1,0 +1,6 @@
+task.md
+sources/screen.json
+sources/method.md
+memory/semantic/glossary.md
+memory/semantic/statuses.md
+demo-data/clients.json

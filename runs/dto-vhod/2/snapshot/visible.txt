@@ -1,0 +1,2 @@
+out/spec.md
+memory/semantic/glossary.md

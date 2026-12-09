@@ -27,6 +27,37 @@
       </form>
     </aside>
     <main id="card"></main>
+    <section class="runs" id="runs" aria-label="Цикл прогона">
+      <h2>Цикл прогона</h2>
+      <div class="switcher" id="modules"></div>
+      <div class="prompt-box">
+        <label for="prompt">Промпт модуля. Вход, шаг и выход показывают его состояние.</label>
+        <textarea id="prompt" spellcheck="false"></textarea>
+      </div>
+      <div class="switcher" id="places"></div>
+      <div class="switcher" id="run-nums"></div>
+      <h3 class="delta-title">Что видит агент</h3>
+      <div class="delta" id="delta"></div>
+      <div class="blocks">
+        <article>
+          <h3>Харнесс</h3>
+          <div class="doc" id="harness"></div>
+        </article>
+        <article>
+          <h3>Журнал</h3>
+          <div class="doc" id="trace"></div>
+        </article>
+        <article>
+          <h3>Результат</h3>
+          <div class="doc" id="result"></div>
+        </article>
+        <article>
+          <h3>Проверка</h3>
+          <p class="chip check" id="check-chip"></p>
+          <div class="doc" id="check"></div>
+        </article>
+      </div>
+    </section>
   </div>
   <script src="app.js"></script>
 </body>
