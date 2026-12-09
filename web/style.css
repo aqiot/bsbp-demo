@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #5d6978;
+  --line: #e3e7ee;
+  --paper: #f5f6f8;
+  --card: #fff;
+  --accent: #1f3d66;
+  --active: #e7f2ea;
+  --restricted: #fbf0dc;
+  --closed: #eef0f3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.45 "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.top, .layout {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0 18px;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 650; }
+
+h1 { font-size: 32px; letter-spacing: -0.03em; }
+
+h2 { font-size: 22px; }
+
+.eyebrow, .method, .id, .number, dt {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.method { margin: 8px 0 0; text-align: right; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+aside, .panel, .product {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+aside { padding: 16px; align-self: start; }
+
+.clients { display: grid; gap: 8px; margin: 12px 0 16px; }
+
+.client, button {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.client {
+  display: grid;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.client.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+
+.client span { color: var(--muted); font-size: 13px; }
+
+label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 14px; }
+
+.row { display: flex; gap: 8px; }
+
+input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.panel { padding: 20px; }
+
+.id { margin: 4px 0 16px; }
+
+.products { display: grid; gap: 12px; }
+
+.product { padding: 14px 16px; }
+
+.product.active { background: var(--active); }
+.product.restricted { background: var(--restricted); }
+.product.closed { background: var(--closed); }
+
+.product header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product dl div {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 12px;
+}
+
+.number { margin: 2px 0 0; }
+
+.chip {
+  align-self: start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+dl { margin: 12px 0 0; display: grid; gap: 6px; }
+
+dt { font-size: 13px; }
+
+dd { margin: 0; }
+
+.empty { margin: 0; color: var(--muted); }
+
+pre {
+  margin: 8px 0 0;
+  padding: 12px;
+  overflow: auto;
+  background: #10151c;
+  color: #e7edf5;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.panel h3 { margin-top: 18px; }
+
+@media (max-width: 800px) {
+  .top, .layout { display: block; }
+  .method { text-align: left; margin-top: 12px; }
+  aside { margin-bottom: 16px; }
+  .product dl div { grid-template-columns: 1fr; gap: 2px; }
+}

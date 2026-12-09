@@ -1,0 +1,6 @@
+{
+  "component": "ClientCard",
+  "block": "products",
+  "title": "Продукты",
+  "fields": ["name", "number"]
+}
