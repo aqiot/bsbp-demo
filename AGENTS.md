@@ -4,13 +4,21 @@
 
 ## Цикл
 
-1. Прочитать `task.md`.
-2. Прочитать скилл роли: `skills/spec`, `skills/dto` или `skills/checklist`.
+Промпт один на модуль. Текст в `prompts/`, он совпадает со страницей стенда. Выполнить промпт, который передал человек.
+
+1. Прочитать промпт модуля.
+2. Прочитать `task.md` и скилл роли: `skills/spec`, `skills/dto` или `skills/checklist`.
 3. Прочитать `memory/semantic` и `memory/episodic`.
 4. Прочитать `sources` и `demo-data`.
 5. Записать один файл в `out/`.
-6. Запустить `python3 scripts/check.py` с именем роли.
+6. Запустить проверку из таблицы.
 7. Остановиться. Публикацию и второй метод оставляет человек.
+
+| Модуль | Промпт | Файл | Проверка |
+|---|---|---|---|
+| Спека | `prompts/spec.md` | `out/spec.md` | `python3 scripts/check.py spec` |
+| Классы | `prompts/classes.md` | `out/Products.java` | `python3 scripts/check.py dto` |
+| Чек-лист | `prompts/checklist.md` | `out/checklist.md` | `python3 scripts/check.py checklist` |
 
 ## Роли
 

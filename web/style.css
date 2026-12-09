@@ -7,8 +7,6 @@
   --card: #fff;
   --accent: #1f3d66;
   --active: #e7f2ea;
-  --restricted: #fbf0dc;
-  --closed: #eef0f3;
 }
 
 * { box-sizing: border-box; }
@@ -20,222 +18,136 @@ body {
   background: var(--paper);
 }
 
-.top, .layout {
-  margin: 0 auto;
-}
+.top, .page { width: min(1440px, calc(100% - 32px)); margin: 0 auto; }
 
-.top { width: min(1440px, calc(100% - 32px)); }
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 28px 0 18px;
-}
+.top { padding: 28px 0 8px; }
 
 h1, h2, h3 { margin: 0; font-weight: 650; }
 
 h1 { font-size: 32px; letter-spacing: -0.03em; }
 
-h2 { font-size: 22px; }
-
-.eyebrow, .method, .id, .number, dt {
-  color: var(--muted);
-}
+h2 { font-size: 18px; }
 
 .eyebrow {
   margin: 0 0 4px;
+  color: var(--muted);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.method { margin: 8px 0 0; text-align: right; }
+.repo { margin: 10px 0 0; font-size: 15px; }
 
-.layout {
-  display: grid;
-  grid-template-columns: 240px minmax(300px, 420px) minmax(460px, 1fr);
-  gap: 20px;
-  padding-bottom: 40px;
-  width: min(1440px, calc(100% - 32px));
-}
+.repo a { color: var(--accent); }
 
-aside, .panel, .product {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
+.page { padding-bottom: 40px; }
 
-aside { padding: 16px; align-self: start; }
+.switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
-.clients { display: grid; gap: 8px; margin: 12px 0 16px; }
-
-.client, button {
+button {
   font: inherit;
   color: inherit;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
-}
-
-.client {
-  display: grid;
-  text-align: left;
-  padding: 10px 12px;
+  padding: 8px 12px;
   cursor: pointer;
 }
 
-.client.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-.client span { color: var(--muted); font-size: 13px; }
+label { display: block; margin: 16px 0 8px; color: var(--muted); font-size: 14px; }
 
-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 14px; }
-
-.row { display: flex; gap: 8px; }
-
-input {
+textarea {
   width: 100%;
-  font: inherit;
+  margin: 0;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
+  background: #fff;
+  font: 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace;
+  resize: none;
+  overflow: hidden;
 }
 
-button[type="submit"] {
-  background: var(--accent);
-  color: #fff;
-  border: 0;
-  padding: 0 14px;
-  cursor: pointer;
-}
-
-.panel { padding: 20px; }
-
-.id { margin: 4px 0 16px; }
-
-.products { display: grid; gap: 12px; }
-
-.product { padding: 14px 16px; }
-
-.product.active { background: var(--active); }
-.product.restricted { background: var(--restricted); }
-.product.closed { background: var(--closed); }
-
-.product header {
-  display: flex;
-  justify-content: space-between;
+.heads, .stage {
+  display: grid;
+  grid-template-columns: 88px 1fr 1fr;
   gap: 12px;
 }
 
-.product dl div {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 8px 12px;
+.heads { margin-top: 18px; align-items: end; }
+
+.stage { margin-top: 12px; }
+
+.stage.next h3::before {
+  content: "↓";
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-weight: 400;
 }
 
-.number { margin: 2px 0 0; }
-
-.chip {
-  align-self: start;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-  font-size: 14px;
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
 }
 
-dl { margin: 12px 0 0; display: grid; gap: 6px; }
+.caption { margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
 
-dt { font-size: 13px; }
+.note { margin: 0 0 8px; font-size: 14px; }
 
-dd { margin: 0; }
+table.sheet { margin-top: 8px; }
 
-.empty { margin: 0; color: var(--muted); }
+ol { margin: 0; padding-left: 18px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+th, td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th { color: var(--muted); font-weight: 650; }
+
+tr.add td { background: #fff3bf; }
 
 pre {
-  margin: 8px 0 0;
+  margin: 0;
   padding: 12px;
   overflow: auto;
   background: #10151c;
   color: #e7edf5;
   border-radius: 12px;
   font-size: 13px;
-}
-
-.panel h3 { margin-top: 18px; }
-
-.runs {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px;
-}
-
-.switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
-.switcher button { padding: 8px 12px; cursor: pointer; }
-
-.switcher button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-.prompt-box { margin-top: 14px; }
-
-textarea {
-  width: 100%;
-  min-height: 150px;
-  margin: 0 0 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font: 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace;
-  resize: vertical;
-}
-
-.delta-title { margin: 16px 0 8px; font-size: 16px; }
-
-.delta { display: grid; gap: 6px; margin-bottom: 14px; }
-
-.delta p { margin: 0; padding: 8px 10px; border-radius: 8px; background: #f3f5f8; }
-
-.delta p.on { background: #fff3bf; }
-
-.blocks { display: grid; gap: 12px; }
-
-.blocks h3 { font-size: 16px; margin-bottom: 8px; }
-
-.doc {
-  display: grid;
-  gap: 4px;
-  margin: 0;
   white-space: pre-wrap;
 }
 
-.doc p { margin: 0; }
-
-.doc p.fix {
-  background: #fff3bf;
-  border-radius: 8px;
+.chip {
+  display: inline-block;
+  margin: 10px 0 6px;
   padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 14px;
 }
 
-.chip.check { display: inline-block; margin: 0 0 8px; }
+.chip.ok { background: var(--active); }
+.chip.bad { background: #fde8e4; }
 
-.chip.check.ok { background: var(--active); }
-.chip.check.bad { background: #fde8e4; }
-
-.expect {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  background: #fff3bf;
-  border-radius: 12px;
-}
-
-@media (max-width: 1100px) {
-  .layout { grid-template-columns: 240px 1fr; }
-  .runs { grid-column: 1 / -1; }
-}
+article p:last-child { margin-bottom: 0; }
 
 @media (max-width: 800px) {
-  .top, .layout { display: block; }
-  .method { text-align: left; margin-top: 12px; }
-  aside { margin-bottom: 16px; }
-  .product dl div { grid-template-columns: 1fr; gap: 2px; }
+  .heads { display: none; }
+  .stage, .stage.next { display: block; }
+  article { margin-top: 8px; }
+  article::before {
+    content: attr(data-run);
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 650;
+  }
 }

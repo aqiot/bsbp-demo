@@ -1,0 +1,206 @@
+{
+  "modules": [
+    {
+      "name": "Спека",
+      "file": "out/spec.md",
+      "runs": [
+        {
+          "roots": [
+            {
+              "what": "task.md",
+              "who": "skills/spec/SKILL.md",
+              "from": "task.md",
+              "why": "Скилл начинает с task.md и пишет один файл out/spec.md."
+            }
+          ],
+          "steps": [
+            "Запись out/spec.md.",
+            "python3 scripts/check.py spec"
+          ],
+          "output": "# Спецификация. Получение продуктов клиента\n\n## 1. Цель\n\nНа карточке клиента в блоке «Продукты» показать статус каждого продукта. Если в ответе статус ограничен, в том же ответе показать причину. У продукта может быть дата снятия ограничения. Метод пересчитывает статус по этой дате.\n\n## 2. Кто смотрит\n\nСотрудник на карточке клиента.\n\n## 4. Метод\n\nGET /clients/{clientId}/products\n\n### 4.1 Запрос\n\nclientId, строка.\n\n### 4.2 Ответ 200\n\n| Поле | Смысл |\n|---|---|\n| status | BLOCKED, если есть ограничение |\n| reason | Текст причины |\n\n### 4.3 Пустой список\n\nЕсли продуктов нет, вернуть пустой список.\n\n### 4.4 Клиент не найден\n\nЕсли клиент неизвестен, вернуть ошибку.\n\n## 5. Пересчет статуса\n\nЕсли у продукта есть ограничение, в ответе статус BLOCKED. Дата restrictedUntil на статус не влияет: один статус на все случаи.\n\n## 6. Причина в теле ответа\n\nПричина передается текстом в поле reason. Код причины не задан.\n\n## 7. Пробелы\n\nДополнительных полей в ответе нет.\n",
+          "check": "Не прошла. Нет пометки «уже на экране» или код статуса вне словаря.",
+          "ok": false
+        },
+        {
+          "roots": [
+            {
+              "what": "task.md",
+              "who": "skills/spec/SKILL.md",
+              "from": "task.md",
+              "why": "Скилл начинает с task.md и пишет один файл out/spec.md."
+            },
+            {
+              "what": "glossary.md",
+              "who": "skills/spec/SKILL.md",
+              "from": "memory/semantic/glossary.md",
+              "why": "Семантическая память. Читать до записи."
+            },
+            {
+              "what": "statuses.md",
+              "who": "skills/spec/SKILL.md",
+              "from": "memory/semantic/statuses.md",
+              "why": "Факты статусов и кодов. Раздел 5 совпадает с этим файлом."
+            },
+            {
+              "what": "эпизод 2026-03",
+              "who": "skills/spec/SKILL.md",
+              "from": "memory/episodic/2026-03-restriction-in-log.md",
+              "why": "Следствие для причины в теле ответа."
+            },
+            {
+              "what": "screen.json",
+              "who": "skills/spec/SKILL.md",
+              "from": "sources/screen.json",
+              "why": "Читать до записи."
+            },
+            {
+              "what": "method.md",
+              "who": "skills/spec/SKILL.md",
+              "from": "sources/method.md",
+              "why": "Читать до записи. Метод один."
+            },
+            {
+              "what": "clients.json",
+              "who": "skills/spec/SKILL.md",
+              "from": "demo-data/clients.json",
+              "why": "Читать до записи."
+            }
+          ],
+          "steps": [
+            "Запись out/spec.md.",
+            "python3 scripts/check.py spec"
+          ],
+          "output": "# Спецификация. Получение продуктов клиента\n\n## 1. Цель\n\nСотрудник на карточке клиента в блоке «Продукты» видит статус продукта. Если в ответе статус `RESTRICTED`, в том же ответе он видит причину. Дата `restrictedUntil` меняет статус по разделу 5.\n\n## 2. Кто смотрит\n\nСотрудник фронта, экран карточки одного клиента.\n\n## 3. Источники\n\n- `task.md`\n- `sources/screen.json`: название и номер уже на экране\n- `sources/method.md`: текущий контракт отдает `name` и `number`\n- `memory/semantic/glossary.md`\n- `memory/semantic/statuses.md`\n- `memory/episodic/2026-03-restriction-in-log.md`\n- `demo-data/clients.json`, дата стенда `2026-12-09`\n\n## 4. Метод\n\n`GET /clients/{clientId}/products`\n\n### 4.1 Запрос\n\n`clientId`, строка, обязателен. Пример: `CL-1001`.\n\n### 4.2 Ответ 200\n\n`items`, список. Элемент:\n\n| Поле | Смысл |\n|---|---|\n| productId | Идентификатор продукта |\n| name | Название |\n| number | Маскированный номер |\n| status | `ACTIVE`, `RESTRICTED` или `CLOSED` |\n| reasonCode | Пусто, либо `OVERDUE`, `ARREST`, `CLIENT_REQUEST` |\n| reasonText | Текст причины. Пустая строка, если причины нет |\n| restrictedUntil | Календарная дата `ГГГГ-ММ-ДД` или пусто |\n\n### 4.3 Пустой список\n\nУ клиента нет продуктов. Ответ `200`, `items` пустой. Пример: `CL-1002`.\n\n### 4.4 Клиент не найден\n\nОтвет `404`. Список в теле отсутствует. Пример: `CL-9999`.\n\n## 5. Пересчет статуса\n\nДата стенда `2026-12-09`. Сравнение по календарной дате. Правила совпадают с `memory/semantic/statuses.md`.\n\n5.1. Источник `RESTRICTED`, код `OVERDUE` или `CLIENT_REQUEST`, `restrictedUntil` позже `2026-12-09`. В ответе `RESTRICTED`, причина из источника, дата из источника. Пример: `CL-1001`, вклад `••7720`, дата `2026-12-20`.\n\n5.2. Источник `RESTRICTED`, код `OVERDUE` или `CLIENT_REQUEST`, `restrictedUntil` раньше `2026-12-09`. В ответе `ACTIVE`, `reasonCode` пустой, `reasonText` пустой, `restrictedUntil` пустой. Пример: `CL-1003`, карта `••2208`, в источнике дата `2026-11-01`.\n\n5.3. Источник `RESTRICTED`, код `OVERDUE` или `CLIENT_REQUEST`, даты в источнике нет. В ответе `RESTRICTED`, причина из источника, `restrictedUntil` пустой. Пример: `CL-1001`, копилка `••3304`.\n\n5.4. Источник `RESTRICTED`, код `ARREST`. Даты в источнике нет. В ответе `RESTRICTED`, `reasonCode` равен `ARREST`, `reasonText` из источника, `restrictedUntil` пустой. Пример: `CL-1001`, карта `••4401`.\n\n5.5. `restrictedUntil` равна `2026-12-09`. Ограничение сохраняется, действует пункт 5.1. Пример: `CL-1001`, счет `••1092`, код `CLIENT_REQUEST`.\n\n5.6. Источник `ACTIVE` или `CLOSED`. В ответе тот же статус, `reasonCode` пустой, `reasonText` пустой, `restrictedUntil` пустой. Пример: `CL-1003`, счет `••5510`, статус `CLOSED`.\n\n## 6. Причина в теле ответа\n\nЕсли в ответе статус `RESTRICTED`, `reasonCode` заполнен и `reasonText` непустой. Опора: эпизод `2026-03`, причина лежит в теле ответа.\n\n## 7. Пробелы\n\nВремя внутри дня в источнике отсутствует. Сравнение идет по календарной дате. Пометка: в источнике нет.\n\n## 8. Граница задачи\n\nВ спецификации один метод. Запись ограничения и выкладка документа в этот файл не входят.\n",
+          "check": "Прошла. Название и номер помечены как уже существующие. Коды совпали со словарем.",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "Классы",
+      "file": "out/Products.java",
+      "runs": [
+        {
+          "roots": [
+            {
+              "what": "эпизод 2026-03",
+              "who": "ни в одном скилле",
+              "from": "memory/episodic/2026-03-restriction-in-log.md",
+              "why": "В skills/dto/SKILL.md этого пути нет."
+            },
+            {
+              "what": "clients.json",
+              "who": "ни в одном скилле",
+              "from": "demo-data/clients.json",
+              "why": "В skills/dto/SKILL.md этого пути нет."
+            }
+          ],
+          "steps": [
+            "Запись out/Products.java.",
+            "python3 scripts/check.py dto"
+          ],
+          "output": "class ProductItem {\n    String status; // как в источнике, без пересчета\n    String logReason; // причина из лога\n}\n",
+          "check": "Не прошла. В классе есть поле не из спеки или нет restrictedUntil.",
+          "ok": false
+        },
+        {
+          "roots": [
+            {
+              "what": "out/spec.md",
+              "who": "skills/dto/SKILL.md",
+              "from": "out/spec.md",
+              "why": "Имена полей брать из спецификации."
+            },
+            {
+              "what": "glossary.md",
+              "who": "skills/dto/SKILL.md",
+              "from": "memory/semantic/glossary.md",
+              "why": "Имена полей брать из словаря."
+            },
+            {
+              "what": "statuses.md",
+              "who": "skills/dto/SKILL.md",
+              "from": "memory/semantic/statuses.md",
+              "why": "Коды статусов остаются в семантической памяти."
+            }
+          ],
+          "steps": [
+            "Запись out/Products.java.",
+            "python3 scripts/check.py dto"
+          ],
+          "output": "import java.util.List;\n\nclass ProductsRequest {\n    String clientId;\n}\n\nclass ProductItem {\n    String productId;\n    String name;\n    String number;\n    String status;\n    String reasonCode;\n    String reasonText;\n    String restrictedUntil;\n}\n\nclass ProductsResponse {\n    List<ProductItem> items;\n}\n",
+          "check": "Прошла. Поля взяты из спеки и словаря.",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "Чек-лист",
+      "file": "out/checklist.md",
+      "runs": [
+        {
+          "roots": [
+            {
+              "what": "out/spec.md",
+              "who": "skills/checklist/SKILL.md",
+              "from": "out/spec.md",
+              "why": "Одна строка на правило этой спецификации, с номером правила."
+            },
+            {
+              "what": "clients.json",
+              "who": "skills/checklist/SKILL.md",
+              "from": "demo-data/clients.json",
+              "why": "Продукты из демо-данных для веток пересчета."
+            }
+          ],
+          "codeLabel": "взято из demo-data/clients.json",
+          "code": "{\n  \"number\": \"••2208\",\n  \"status\": \"RESTRICTED\",\n  \"reasonCode\": \"OVERDUE\",\n  \"restrictedUntil\": \"2026-11-01\"\n}",
+          "steps": [
+            "Запись out/checklist.md.",
+            "python3 scripts/check.py checklist"
+          ],
+          "output": "# Чек-лист. Получение продуктов клиента\n\nСпецификация: `examples/spec.md`. Дата стенда: `2026-12-09`.\n\n| Правило спеки | Данные | Ожидание | Критичность |\n|---|---|---|---|\n| 5.1 | CL-1001, вклад ••7720 | status RESTRICTED, reasonCode OVERDUE, reasonText «Просрочка 12 дней», restrictedUntil 2026-12-20 | высокая |\n| 5.2 | CL-1003, карта ••2208 | status RESTRICTED, reasonCode OVERDUE, reasonText «Просрочка», restrictedUntil 2026-11-01 | высокая |\n| 5.3 | CL-1001, копилка ••3304 | status RESTRICTED, reasonCode OVERDUE, reasonText непустой, restrictedUntil пустой | средняя |\n| 5.4 | CL-1001, карта ••4401 | status RESTRICTED, reasonCode ARREST, reasonText непустой, restrictedUntil пустой | высокая |\n| 5.5 | CL-1001, счет ••1092 | status RESTRICTED, reasonCode CLIENT_REQUEST, restrictedUntil 2026-12-09 | высокая |\n| 5.6 | CL-1003, счет ••5510 | status CLOSED, reasonCode пустой, reasonText пустой, restrictedUntil пустой | средняя |\n| 4.3 | CL-1002 | ответ 200, items пустой | высокая |\n| 4.4 | CL-9999 | ответ 404, списка в теле нет | высокая |\n| 6 | ответ со status RESTRICTED и пустым reasonText | дефект: причина лежит в теле ответа | высокая |\n",
+          "check": "Не прошла. Ожидание снято с источника, в ответе метода статус ACTIVE.",
+          "ok": false
+        },
+        {
+          "roots": [
+            {
+              "what": "out/spec.md",
+              "who": "skills/checklist/SKILL.md",
+              "from": "out/spec.md",
+              "why": "Одна строка на правило этой спецификации, с номером правила."
+            },
+            {
+              "what": "statuses.md",
+              "who": "skills/checklist/SKILL.md",
+              "from": "memory/semantic/statuses.md",
+              "why": "Читать до записи. Ветки пересчета."
+            },
+            {
+              "what": "эпизод 2026-03",
+              "who": "skills/checklist/SKILL.md",
+              "from": "memory/episodic/2026-03-restriction-in-log.md",
+              "why": "Опора для строки про пустую причину при RESTRICTED."
+            },
+            {
+              "what": "тело ответа",
+              "who": "scripts/check.py",
+              "from": "demo-data/clients.json, дата 2026-12-09",
+              "why": "Колонка ожидания сверяется с телом ответа метода."
+            }
+          ],
+          "codeLabel": "тело ответа",
+          "code": "{\n  \"number\": \"••2208\",\n  \"status\": \"ACTIVE\",\n  \"reasonCode\": \"\",\n  \"reasonText\": \"\",\n  \"restrictedUntil\": \"\"\n}",
+          "steps": [
+            "Запись out/checklist.md.",
+            "python3 scripts/check.py checklist"
+          ],
+          "output": "# Чек-лист. Получение продуктов клиента\n\nСпецификация: `examples/spec.md`. Дата стенда: `2026-12-09`.\n\n| Правило спеки | Данные | Ожидание | Критичность |\n|---|---|---|---|\n| 5.1 | CL-1001, вклад ••7720 | status RESTRICTED, reasonCode OVERDUE, reasonText «Просрочка 12 дней», restrictedUntil 2026-12-20 | высокая |\n| 5.2 | CL-1003, карта ••2208 | status ACTIVE, reasonCode пустой, reasonText пустой, restrictedUntil пустой. В источнике RESTRICTED, OVERDUE, дата 2026-11-01 | высокая |\n| 5.3 | CL-1001, копилка ••3304 | status RESTRICTED, reasonCode OVERDUE, reasonText непустой, restrictedUntil пустой | средняя |\n| 5.4 | CL-1001, карта ••4401 | status RESTRICTED, reasonCode ARREST, reasonText непустой, restrictedUntil пустой | высокая |\n| 5.5 | CL-1001, счет ••1092 | status RESTRICTED, reasonCode CLIENT_REQUEST, restrictedUntil 2026-12-09 | высокая |\n| 5.6 | CL-1003, счет ••5510 | status CLOSED, reasonCode пустой, reasonText пустой, restrictedUntil пустой | средняя |\n| 4.3 | CL-1002 | ответ 200, items пустой | высокая |\n| 4.4 | CL-9999 | ответ 404, списка в теле нет | высокая |\n| 6 | ответ со status RESTRICTED и пустым reasonText | дефект: причина лежит в теле ответа | высокая |\n",
+          "check": "Прошла. Ожидание совпало с ответом метода: ACTIVE.",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
