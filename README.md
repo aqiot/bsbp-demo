@@ -49,3 +49,45 @@ python3 scripts/check.py run spec-vyhod 2 --file runs/spec-vyhod/1/result.md
 Чек-лист кейса: промпт `prompts/checklist.md`, эталон `examples/checklist.md`. На странице он открывается кнопкой «Чек-лист».
 
 Эталоны лежат в `examples/`. Свой прогон класть в `out/`. Пока своего файла нет, проверка читает эталон.
+
+## Эвал
+
+Эвал: примеры и ожидаемый результат, записанные до прогона агента. Папка `evals/`, автор ее не открывает.
+
+| Файл | Что внутри |
+|---|---|
+| `evals/cases.md` | Набор из 11 строк: вход, ожидание, критичность, чем проверяем |
+| `evals/expected-response.json` | Ожидаемый ответ метода, посчитан функцией `project()` из `scripts/check.py` |
+| `evals/trap-spec.md` | Спека с перевернутым пунктом 5.2. Проверка по словам ее принимает |
+| `evals/judge.md` | Судья: черновик и набор, инструкцию автора не получает |
+| `evals/judge-author.md` | Судья для сравнения: черновик и инструкция автора, без набора |
+| `evals/runs/` | Записанные прогоны Kimi Code: ответ метода, регрессия, судья |
+
+Ловушка: проверка по словам принимает неверную спеку.
+
+```bash
+cp evals/trap-spec.md out/spec.md
+python3 scripts/check.py spec
+```
+
+Ответ метода: агент получает `prompts/response.md` и пишет `out/response.json`. Проверку запускает человек:
+
+```bash
+python3 scripts/check.py eval
+python3 scripts/check.py eval --file evals/runs/response-1/response.json
+```
+
+Метрики по нескольким прогонам: доля пройденных примеров, какие примеры падают, прошла ли высокая критичность во всех прогонах, токены и шаги.
+
+```bash
+python3 scripts/metrics.py evals/runs/response-*
+```
+
+Расход одного прогона Kimi Code. Счетчики лежат в журнале сессии `~/.kimi-code/sessions/`:
+
+```bash
+kimi -p "$(cat prompts/response.md)" --output-format stream-json > run.jsonl
+python3 scripts/usage.py run.jsonl
+```
+
+Перезаписать все прогоны: `bash evals/record.sh` (нужен `kimi` и Node 24).

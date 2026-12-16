@@ -1,0 +1,29 @@
+1. Read prompts/response.md
+1. Read task.md
+1. Read memory/semantic/statuses.md
+1. Read sources/method.md
+1. Read demo-data/clients.json
+1. Glob memory/episodic/*
+1. Glob skills/**/*
+2. Glob memory/**/*
+2. Glob out/*
+2. Glob examples/**/*
+2. Read memory/episodic/2026-03-restriction-in-log.md
+2. Read sources/screen.json
+2. Read skills/spec/SKILL.md
+2. Read skills/dto/SKILL.md
+2. Read skills/checklist/SKILL.md
+3. Read memory/semantic/glossary.md
+3. Read README.md
+3. Read web/app.js
+3. Read prompts/spec.md
+3. Read prompts/classes.md
+3. Read prompts/checklist.md
+3. Glob runs/**/*
+3. Glob work/**/*
+4. Bash ls -la memory/semantic out && git status --short 2>/dev/null || true
+4. Read .gitignore
+5. Grep ACTIVE|RESTRICTED|CLOSED|BLOCKED|restrictedUntil|statuses\.md|5\.2
+5. Bash ls -la
+6. Read web/index.html
+6. Read web/style.css

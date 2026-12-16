@@ -170,6 +170,85 @@ def artifact(kind: str, path: Path) -> None:
     print(f"{kind}: ок ({path.relative_to(ROOT)})")
 
 
+CASES = (
+    ("5.1", "высокая", "CL-1001", "••7720"),
+    ("5.2", "высокая", "CL-1003", "••2208"),
+    ("5.3", "средняя", "CL-1001", "••3304"),
+    ("5.4", "высокая", "CL-1001", "••4401"),
+    ("5.5", "высокая", "CL-1001", "••1092"),
+    ("5.6", "средняя", "CL-1003", "••5510"),
+    ("4.3", "высокая", "CL-1002", None),
+    ("4.4", "высокая", "CL-9999", None),
+    ("6", "высокая", None, None),
+)
+COMPARED = ("status", "reasonCode", "reasonText", "restrictedUntil")
+
+
+def grade(payload: dict) -> list[tuple[str, str, bool, str]]:
+    """Строки 5.1–6 из evals/cases.md. Ожидание считает project() по demo-data."""
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    as_of = data["asOf"]
+    source = {client["clientId"]: client for client in data["clients"]}
+    responses = payload.get("responses") or {}
+    results = []
+    for case_id, level, client_id, number in CASES:
+        if case_id == "6":
+            if not any(response.get("items") for response in responses.values()):
+                results.append((case_id, level, False, "в ответе нет ни одного продукта"))
+                continue
+            bad = [
+                f"{cid} {item.get('number')}"
+                for cid, response in responses.items()
+                for item in (response.get("items") or [])
+                if item.get("status") == "RESTRICTED" and not (blank(item.get("reasonCode")) and blank(item.get("reasonText")))
+            ]
+            detail = "причина пустая у " + ", ".join(bad) if bad else ""
+            results.append((case_id, level, not bad, detail))
+            continue
+        response = responses.get(client_id)
+        if response is None:
+            results.append((case_id, level, False, f"в ответе нет {client_id}"))
+            continue
+        if client_id not in source:
+            ok = response.get("code") == 404 and not response.get("items")
+            results.append((case_id, level, ok, "" if ok else f"ожидали 404 без списка, в ответе code {response.get('code')}"))
+            continue
+        if number is None:
+            ok = response.get("code") == 200 and response.get("items") == []
+            results.append((case_id, level, ok, "" if ok else "ожидали 200 и пустой items"))
+            continue
+        expected = next(project(p, as_of) for p in source[client_id]["products"] if p["number"] == number)
+        actual = next((i for i in (response.get("items") or []) if i.get("number") == number), None)
+        if actual is None:
+            results.append((case_id, level, False, f"в ответе нет продукта {number}"))
+            continue
+        diffs = [
+            f"{field} ожидали {expected[field] or 'пусто'}, в ответе {blank(actual.get(field)) or 'пусто'}"
+            for field in COMPARED
+            if blank(actual.get(field)) != expected[field]
+        ]
+        results.append((case_id, level, not diffs, "; ".join(diffs)))
+    return results
+
+
+def run_eval(argv: list[str]) -> int:
+    path = ROOT / "out" / "response.json"
+    if "--file" in argv:
+        path = Path(argv[argv.index("--file") + 1])
+        if not path.is_absolute():
+            path = ROOT / path
+    results = grade(json.loads(path.read_text(encoding="utf-8")))
+    for case_id, _level, ok, detail in results:
+        print(f"{case_id} прошла" if ok else f"{case_id} не прошла: {detail}")
+    passed = sum(ok for _, _, ok, _ in results)
+    high_failed = [case_id for case_id, level, ok, _ in results if level == "высокая" and not ok]
+    tail = f"высокая критичность: падений {len(high_failed)}"
+    if high_failed:
+        tail += f" ({', '.join(high_failed)})"
+    print(f"итог: {passed} из {len(results)}, {tail}")
+    return 0 if passed == len(results) else 1
+
+
 def resolve(kind: str) -> Path:
     out = ROOT / "out" / FILES[kind]
     example = ROOT / "examples" / FILES[kind]
@@ -302,6 +381,8 @@ def main(argv: list[str]) -> int:
             check_demo()
         elif command == "run":
             return run_saved(argv[2:])
+        elif command == "eval":
+            return run_eval(argv[2:])
         elif command in FILES:
             artifact(command, resolve(command))
         elif command == "all":
@@ -312,7 +393,7 @@ def main(argv: list[str]) -> int:
                 if out.exists():
                     artifact(kind, out)
         else:
-            print("Команды: all, demo, spec, dto, checklist, run", file=sys.stderr)
+            print("Команды: all, demo, spec, dto, checklist, run, eval", file=sys.stderr)
             return 2
     except (AssertionError, OSError, json.JSONDecodeError) as exc:
         print(f"ошибка: {exc}", file=sys.stderr)
