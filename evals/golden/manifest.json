@@ -1,0 +1,27 @@
+{
+  "spec.md": {
+    "source": "examples/spec.md",
+    "source_sha256": "f291db1bc3870d07ebe45e9f4df584158e5aa6509f9c0a7fa5111f1e147f09c5",
+    "golden_sha256": "f291db1bc3870d07ebe45e9f4df584158e5aa6509f9c0a7fa5111f1e147f09c5"
+  },
+  "spec-context.md": {
+    "source": "runs/spec-vhod/2/result.md",
+    "source_sha256": "d13ae601bc11f5218f1d4835f7a60d16aa81b5f2dc7eceb1126434d9bce51ebf",
+    "golden_sha256": "d13ae601bc11f5218f1d4835f7a60d16aa81b5f2dc7eceb1126434d9bce51ebf"
+  },
+  "spec-branches.md": {
+    "source": "runs/spec-vyhod/2/result.md",
+    "source_sha256": "44d17c91963f17acfb20f7b6c9be96a264bd4e2fae5c07478c8cfd65ce3aa9a4",
+    "golden_sha256": "44d17c91963f17acfb20f7b6c9be96a264bd4e2fae5c07478c8cfd65ce3aa9a4"
+  },
+  "Products.java": {
+    "source": "examples/Products.java",
+    "source_sha256": "56bbc8f86e044d3cf106c0ac914853b5b5ab8065c3301058bccc640592e1f64d",
+    "golden_sha256": "56bbc8f86e044d3cf106c0ac914853b5b5ab8065c3301058bccc640592e1f64d"
+  },
+  "checklist.md": {
+    "source": "examples/checklist.md",
+    "source_sha256": "ba14c824c485207ae62c393d4e2d3610b6b67e28b830758fb5245237413f417a",
+    "golden_sha256": "ba14c824c485207ae62c393d4e2d3610b6b67e28b830758fb5245237413f417a"
+  }
+}

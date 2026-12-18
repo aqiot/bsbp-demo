@@ -10,6 +10,7 @@
 
 ```bash
 python3 scripts/check.py all
+python3 evals/run_evals.py
 python3 -m http.server 8765
 ```
 
@@ -33,6 +34,7 @@ python3 scripts/check.py run spec-vyhod 2 --file runs/spec-vyhod/1/result.md
 | Инструкция | `skills/spec`, `skills/dto`, `skills/checklist` | Как собрать один артефакт |
 | Семантическая память | `memory/semantic` | Термины, статусы, правило даты |
 | Эпизодическая память | `memory/episodic/2026-03-restriction-in-log.md` | Прошлый случай: причина осталась в логе |
+| Проверки харнесса | `evals/` | Золотой набор и негативные кейсы для режимов `check.py` |
 
 Вход задачи: `task.md`. Харнесс читает `AGENTS.md`.
 

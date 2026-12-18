@@ -4,3 +4,6 @@ __pycache__/
 out/*
 !out/.gitkeep
 work/
+dist/
+.vercel
+.env*
